@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b19">
+  <meta name="description" content="LOLA LIVE TV — choose an available language stream and watch live.">
+  <title>LOLA LIVE TV | @lolalivetv</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--bg:#070b19;--card:#0f172a;--border:rgba(255,255,255,.09);--blue:#0088cc;--text:#f8fafc;--muted:#94a3b8}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:16px 12px 30px}
+    .container{width:100%;max-width:720px;margin:0 auto}
+    .top-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 12px}
+    .brand{font-weight:700;color:#38bdf8;font-size:.9rem;letter-spacing:.3px}
+    .live-indicator{display:inline-flex;align-items:center;gap:7px;background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.32);color:#ef4444;padding:4px 10px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+    .live-dot{width:7px;height:7px;background:#ef4444;border-radius:50%;box-shadow:0 0 7px #ef4444}
+    .ad-slot{width:100%;min-height:0;text-align:center;margin:10px auto;overflow:hidden}
+    .ad-slot:empty{display:none}
+    .player-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+    .stream-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 10px}
+    .stream-heading h1{font-size:1rem;font-weight:600}
+    .stream-status{color:var(--muted);font-size:.72rem}
+    .player-wrapper{width:100%;aspect-ratio:16/9;background:#000;border-radius:11px;overflow:hidden}
+    .player-wrapper iframe{width:100%;height:100%;border:0;display:block}
+    .language-area{margin-top:15px}
+    .language-title{font-size:.8rem;font-weight:600;color:#cbd5e1;margin:0 2px 9px}
+    .language-list{display:flex;flex-wrap:wrap;gap:8px}
+    .language-btn{border:1px solid var(--border);background:#111c31;color:#cbd5e1;padding:9px 14px;border-radius:10px;font:500 .8rem Poppins,sans-serif;cursor:pointer}
+    .language-btn[aria-pressed="true"]{background:rgba(0,136,204,.2);border-color:#0088cc;color:#7dd3fc}
+    .buttons-group{display:grid;gap:10px;margin-top:14px}
+    .action-btn{width:100%;display:flex;justify-content:center;align-items:center;gap:9px;padding:13px 16px;border:0;border-radius:12px;text-decoration:none;font:600 .9rem Poppins,sans-serif;cursor:pointer}
+    .telegram-btn,.popup-join-btn{background:linear-gradient(135deg,#0088cc,#0077b5);color:#fff;box-shadow:0 6px 18px rgba(0,136,204,.25)}
+    .share-btn{background:#0f172a;color:var(--text);border:1px solid rgba(255,255,255,.12)}
+    .share-btn.copied{background:#059669;border-color:#059669}
+    .note{font-size:.7rem;color:#64748b;text-align:center;margin-top:12px;line-height:1.5}
+    .back-link{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:18px;color:var(--muted);font-size:.8rem;text-decoration:none}
+    .empty-state{padding:24px 12px;text-align:center;color:var(--muted);font-size:.85rem}
+    .modal-overlay{position:fixed;inset:0;background:rgba(4,7,18,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+    .modal-overlay.active{display:flex}
+    .modal-card{position:relative;width:100%;max-width:330px;background:#0f172a;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px 20px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.75);animation:pop .22s ease-out}
+    @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+    .modal-close{position:absolute;right:12px;top:12px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:var(--muted);cursor:pointer}
+    .modal-logo{width:60px;height:60px;margin:3px auto 13px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0088cc,#00a8ff);font-size:30px}
+    .modal-card h2{font-size:1.15rem;margin-bottom:7px}
+    .modal-card p{font-size:.8rem;line-height:1.55;color:var(--muted);margin-bottom:16px}
+    .modal-card p strong{color:#38bdf8}
+    .popup-join-btn{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px;border-radius:11px;text-decoration:none;font-size:.88rem;font-weight:700}
+    .popup-dismiss{margin-top:12px;padding:6px;background:none;border:0;color:var(--muted);font:600 .78rem Poppins,sans-serif;cursor:pointer}
+    @media(min-width:600px){body{padding-top:26px}.player-card{padding:14px}}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="top-header">
+      <div class="live-indicator"><span class="live-dot"></span> LIVE STREAM</div>
+      <div class="brand">LOLA LIVE TV · @lolalivetv</div>
+    </header>
+
+    <!-- Monetag placement A: paste the exact banner/ad code supplied by your Monetag account here. -->
+    <div class="ad-slot" id="monetag-top"></div>
+
+    <section class="player-card" aria-label="Live stream player">
+      <div class="stream-heading">
+        <h1 id="currentStreamTitle">Live Stream</h1>
+        <span class="stream-status" id="streamStatus">Select language</span>
+      </div>
+      <div class="player-wrapper" id="playerWrapper">
+        <iframe id="streamFrame" title="LOLA LIVE TV stream" src="about:blank"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="language-area">
+        <div class="language-title">SELECT STREAM LANGUAGE</div>
+        <div class="language-list" id="languageList" aria-label="Available stream languages"></div>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>No streams are available right now. Please check back later.</div>
+    </section>
+
+    <!-- Monetag placement B: paste a second approved banner code here, if your Monetag format supports it. -->
+    <div class="ad-slot" id="monetag-below-player"></div>
+
+    <div class="buttons-group">
+      <a href="https://t.me/lolalivetv" target="_blank" rel="noopener noreferrer" class="action-btn telegram-btn">
+        <i class="fa-brands fa-telegram"></i> Join LOLA LIVE TV on Telegram
+      </a>
+      <button class="action-btn share-btn" id="shareBtn" type="button">
+        <i class="fa-solid fa-share-nodes"></i> Share Stream Link
+      </button>
+    </div>
+
+    <!-- Monetag placement C: optional responsive placement below the main actions. -->
+    <div class="ad-slot" id="monetag-bottom"></div>
+    <p class="note">Stream availability and language options may change. Join our Telegram channel for updates.</p>
+    <a href="https://t.me/lolalivetv" class="back-link"><i class="fa-brands fa-telegram"></i> Visit @lolalivetv</a>
+  </main>
+
+  <div class="modal-overlay" id="telegramModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close popup"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-logo"><i class="fa-brands fa-telegram"></i></div>
+      <h2 id="modalTitle">Join LOLA LIVE TV</h2>
+      <p>Stream updates, available languages aur important announcements ke liye <strong>@lolalivetv</strong> join karein.</p>
+      <a href="https://t.me/lolalivetv" target="_blank" rel="noopener noreferrer" class="popup-join-btn"><i class="fa-brands fa-telegram"></i> Join Telegram Now</a>
+      <button class="popup-dismiss" id="dismissModal" type="button">Skip for now</button>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

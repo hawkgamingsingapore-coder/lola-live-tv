@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b19">
+  <title>LOLA LIVE TV · Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#070b19;--card:#0f172a;--border:rgba(255,255,255,.1);--blue:#0088cc;--text:#f8fafc;--muted:#94a3b8}
+    *{box-sizing:border-box}body{margin:0;padding:20px 12px;background:var(--bg);color:var(--text);font-family:Poppins,sans-serif}
+    .wrap{max-width:760px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.top h1{font-size:1.15rem}.top a{color:#7dd3fc;text-decoration:none;font-size:.8rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:18px;margin-bottom:14px}.card h2{font-size:1rem;margin:0 0 14px}
+    label{display:block;color:#cbd5e1;font-size:.78rem;margin:10px 0 5px}input{width:100%;padding:11px 12px;color:var(--text);background:#080f20;border:1px solid var(--border);border-radius:9px;font: .85rem Poppins,sans-serif}input[type=checkbox]{width:auto;accent-color:var(--blue)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:#fff;font:600 .82rem Poppins,sans-serif;cursor:pointer;margin-top:13px}.btn.secondary{background:#24334c}.btn.danger{background:#991b1b}.btn.small{padding:7px 10px;margin:0;font-size:.72rem}
+    .hint,.message{font-size:.76rem;color:var(--muted);line-height:1.55}.message{margin-top:10px;overflow-wrap:anywhere}.hidden{display:none!important}.stream-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border)}.stream-item strong{font-size:.84rem}.stream-item small{display:block;color:var(--muted);font-size:.7rem;overflow-wrap:anywhere;max-width:420px}.item-actions{display:flex;gap:7px;flex-shrink:0}.checkbox-line{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.78rem;color:#cbd5e1}
+    @media(max-width:520px){.row{grid-template-columns:1fr}.stream-item{align-items:flex-start;flex-direction:column}.item-actions{align-self:flex-end}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><h1>LOLA LIVE TV · Admin Panel</h1><a href="./index.html">View website ↗</a></header>
+    <section class="card" id="loginCard">
+      <h2>Admin login</h2>
+      <p class="hint">Use the admin email account created in Firebase Authentication. Public visitors cannot manage streams.</p>
+      <form id="loginForm">
+        <label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <button class="btn secondary hidden" id="verifyBtn" type="button">Send verification email</button>
+      <div class="message" id="loginMessage" role="status"></div>
+    </section>
+
+    <section class="card hidden" id="dashboard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Manage language streams</h2><button class="btn secondary" id="logoutBtn" type="button" style="margin:0">Logout</button></div>
+      <p class="hint">Add one entry per language. Use an HTTPS stream/embed URL that you are authorised to distribute. Changes appear on the public page.</p>
+      <form id="streamForm">
+        <input id="streamId" type="hidden">
+        <div class="row">
+          <div><label for="streamName">Language name</label><input id="streamName" placeholder="English" maxlength="40" required></div>
+          <div><label for="streamCode">Language code</label><input id="streamCode" placeholder="en" maxlength="8" required></div>
+        </div>
+        <label for="streamSource">Stream / iframe source URL (HTTPS)</label><input id="streamSource" type="url" placeholder="https://example.com/embed" required>
+        <label for="streamOrder">Display order</label><input id="streamOrder" type="number" min="0" step="1" value="1" required>
+        <label class="checkbox-line"><input id="streamEnabled" type="checkbox" checked> Show this language on the website</label>
+        <button class="btn" type="submit" id="saveBtn">Add stream</button>
+        <button class="btn secondary hidden" type="button" id="cancelEditBtn">Cancel edit</button>
+      </form>
+      <div class="message" id="dashboardMessage" role="status"></div>
+    </section>
+
+    <section class="card hidden" id="streamListCard"><h2>Saved streams</h2><div id="streamList"></div></section>
+    <p class="hint">Security note: Firebase Firestore rules must be published before using this panel. Do not make the database publicly writable.</p>
+  </main>
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

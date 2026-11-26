@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isVerifiedAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "hawkgamingbrasil@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    match /streams/{streamId} {
+      allow get, list: if isVerifiedAdmin() || resource.data.enabled == true;
+      allow create, update, delete: if isVerifiedAdmin();
+    }
+  }
+}
